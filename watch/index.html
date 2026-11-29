@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Just Studios · Trailer</title>
+<style>
+  html, body { margin: 0; min-height: 100%; background: #000; color: #f5f5f7;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 28px 16px 40px; text-align: center; }
+  h1 { margin: 6px 0 18px; font-size: clamp(22px, 3vw, 34px); font-weight: 800; letter-spacing: -.02em; }
+  video { width: 100%; border-radius: 20px; background: #000; border: 1px solid rgba(255,255,255,.08);
+    box-shadow: 0 24px 60px rgba(229, 25, 55, .18), 0 24px 60px rgba(0,0,0,.6); }
+  a.back { display: inline-block; margin-top: 20px; padding: 12px 26px; border-radius: 999px; color: #fff; font-weight: 700;
+    text-decoration: none; background: linear-gradient(180deg, #ff3352, #c80e2b); box-shadow: 0 8px 26px rgba(229,25,55,.45); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 id="t">Trailer</h1>
+  <video id="v" controls autoplay muted playsinline></video>
+  <div><a class="back" id="b" href="https://payhip.com/JustStudios">🛒 Shop this pack</a></div>
+</div>
+<script>
+  const P = { weapons: ["Weapons Arsenal", "PIt1H"], swords: ["Swords & Shields Vol. 1", "A6QCd"], food: ["Mega Food Pack Vol. 1", "w6ksG"] };
+  const k = (new URLSearchParams(location.search).get("pack") || "weapons").replace(/[^a-z]/g, "");
+  const p = P[k] || P.weapons;
+  document.getElementById("t").textContent = p[0] + " · Trailer";
+  document.title = "Just Studios · " + p[0] + " Trailer";
+  document.getElementById("v").src = "../trailers/" + k + ".mp4";
+  document.getElementById("b").href = "https://payhip.com/b/" + p[1];
+</script>
+</body>
+</html>
