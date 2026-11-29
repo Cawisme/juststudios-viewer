@@ -22,9 +22,9 @@
   <div><a class="back" id="b" href="https://payhip.com/JustStudios">🛒 Shop this pack</a></div>
 </div>
 <script>
-  const P = { weapons: ["Weapons Arsenal", "PIt1H"], swords: ["Swords & Shields 25 Sets", "A6QCd"], food: ["Mega Food Pack Vol. 1", "w6ksG"], blades: ["Mythic Blades", "NYn8o"] };
-  const k = (new URLSearchParams(location.search).get("pack") || "weapons").replace(/[^a-z]/g, "");
-  const p = P[k] || P.weapons;
+  const P = { swords: ["Swords & Shields 25 Sets", "A6QCd"], food: ["Mega Food Pack Vol. 1", "w6ksG"], blades: ["Mythic Blades", "NYn8o"] };
+  const k = (new URLSearchParams(location.search).get("pack") || "swords").replace(/[^a-z]/g, "");
+  const p = P[k] || P.swords;
   document.getElementById("t").textContent = p[0] + " · Trailer";
   document.title = "Just Studios · " + p[0] + " Trailer";
   document.getElementById("v").src = "../trailers/" + k + ".mp4";

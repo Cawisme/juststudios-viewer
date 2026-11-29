@@ -240,13 +240,6 @@
 <script>
 (() => {
   const PACKS = {
-    weapons: { title: "Weapons Arsenal 🔫⚔️", key: "PIt1H", now: "$29.99", was: "$49.99", img: "brand/weapons.webp",
-      sub: "30 chunky stud-style weapons, each in 11 colors and with its own Fire, Slash or Detonate animation.",
-      stats: [["330", "Models"], ["30", "Unique"], ["11", "Colors"], ["30", "Animated"]],
-      incl: ["30 unique stud-style weapons", "330 total models (11 colors each)", "22 guns & launchers with a Fire animation",
-        "3 grenades with a Detonate animation", "5 melee weapons with a Slash animation", "Grip & Muzzle attachments, ScopeAim on scoped guns"],
-      dl: ["Roblox-ready FBX models with their animations", "Blender source file for every weapon",
-        "Textures for every color + Roughness, Metalness & Normal maps", "Commercial Roblox license"] },
     swords: { title: "Swords & Shields — 25 Sets ⚔️🛡️", key: "A6QCd", now: "$29.99", was: "$49.99", img: "brand/swords.webp",
       sub: "25 matching Sword & Shield sets, each in 11 colors, with Slash, Block and Bash animations and their own effects.",
       stats: [["550", "Models"], ["50", "Unique"], ["11", "Colors"], ["50", "Animated"]],
@@ -276,7 +269,7 @@
     Galaxy: "radial-gradient(circle at 35% 35%, #c77dff, #23108a 70%)", Emerald: "#10b981", Shadow: "#3b3b46"
   };
   const q = new URLSearchParams(location.search);
-  let pack = (q.get("pack") || "weapons").replace(/[^a-z]/g, ""); if (!PACKS[pack]) pack = "weapons";
+  let pack = (q.get("pack") || "swords").replace(/[^a-z]/g, ""); if (!PACKS[pack]) pack = "swords";
   const embed = q.get("embed") === "1";
   document.body.className = embed ? "embed" : "full";
   const $ = id => document.getElementById(id);
