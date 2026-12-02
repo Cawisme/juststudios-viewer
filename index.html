@@ -261,6 +261,14 @@
         "A glowing slash trail in each sword's own colors", "Grip, BladeBase and Tip attachments", "Steel, gold and gem finishes, neon parts that change color"],
       dl: ["Roblox-ready GLB + FBX models with their animations", "JustStudiosWeaponFX script: plays every animation and trail",
         "1024px PBR textures for every color + Roughness, Metalness & Normal maps", "Commercial Roblox license"] }
+    ,multi: { hidden: true, title: "Multi-Weapon Pack — 28 Weapons ⚔️🏹", key: "s3cY1", now: "$34.99", was: "$57.99", img: "brand/multi.webp",
+      sub: "28 animated weapons, each in 11 colors: blades, axes, hammers, polearms, bows, grenades and more, every one with its own moves.",
+      stats: [["308", "Models"], ["28", "Unique"], ["11", "Colors"], ["28", "Animated"]],
+      incl: ["28 unique weapons: 7 blades, 4 heavy, 4 polearms, 4 bows, 8 throwables, a riot shield", "308 total models (11 colors each)",
+        "Every weapon animated with its own moves, each with an Idle", "Bow strings stretch, arrows fly, grenade pins pull out, chains swing",
+        "Grip and Tip attachments on every weapon", "Neon parts that change color with every variant"],
+      dl: ["Roblox-ready GLB + FBX models with their animations", "JustStudiosWeaponKit script: sets up every weapon and plays every move",
+        "1024px PBR textures for every color + Roughness, Metalness & Normal maps", "Tested in Roblox Studio (all 28, 0 errors) + commercial Roblox license"] }
   };
   const DOTS = {
     Original: "#a0673a", Gold: "#e0a91b", Diamond: "#5fb4ff", Radioactive: "#2ecc40", Red: "#e5242f",
@@ -282,7 +290,7 @@
     document.title = "Just Studios · " + P.title.replace(/[^\w&.\- ]/g, "").trim() + " · Browse all models";
     $("htitle").textContent = "👀 " + P.title + " · Browse all models";
     $("hsub").textContent = P.sub + " Click any model, then any color.";
-    $("tabs").innerHTML = Object.entries(PACKS).map(([k, v]) =>
+    $("tabs").innerHTML = Object.entries(PACKS).filter(([k, v]) => !v.hidden || k === pack).map(([k, v]) =>
       '<a class="tab' + (k === pack ? " on" : "") + '" href="?pack=' + k + '">' + v.title + "</a>").join("");
     $("ptitle").textContent = P.title; $("pnow").textContent = P.now; $("pwas").textContent = P.was;
     $("stats").innerHTML = P.stats.map(s => '<div class="stat"><b>' + s[0] + "</b><span>" + s[1] + "</span></div>").join("");
@@ -292,7 +300,7 @@
     $("dl").innerHTML = P.dl.map(x => "<li>" + x + "</li>").join("");
     $("ctah").textContent = "Get " + P.title + " today";
     $("vid").src = "trailers/" + pack + ".mp4";
-    $("more").innerHTML = Object.entries(PACKS).filter(([k]) => k !== pack).map(([k, v]) =>
+    $("more").innerHTML = Object.entries(PACKS).filter(([k, v]) => k !== pack && !v.hidden).map(([k, v]) =>
       '<a class="pack" href="?pack=' + k + '"><div class="img" style="background-image:url(\'' + v.img + '\')"></div><div class="txt"><div class="t">' +
       v.title + '</div><div class="p"><s>' + v.was + "</s><b>" + v.now + "</b> · Browse all models →</div></div></a>").join("");
   }
